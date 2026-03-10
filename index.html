@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KazMetal Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg-dark:#0f0f1a;
+--bg-section:#141428;
+--bg-card:#1a1a2e;
+--bg-card-hover:#222240;
+--accent-gold:#c9a84c;
+--accent-copper:#b87333;
+--accent-gold-dim:rgba(201,168,76,.15);
+--text-primary:#e8e6e1;
+--text-secondary:#9a9a9a;
+--text-heading:#ffffff;
+--border-color:rgba(201,168,76,.2);
+--font-heading:'Cormorant Garamond',Georgia,serif;
+--font-body:'Raleway',sans-serif;
+--header-h:70px;
+--max-w:1200px;
+--transition:0.3s ease;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-dark);color:var(--text-primary);line-height:1.7;font-weight:400;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-heading);color:var(--text-heading);font-weight:700;line-height:1.2}
+a{color:var(--accent-gold);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--accent-copper)}
+img{max-width:100%;display:block}
+ul{list-style:none}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+/* ===== HEADER ===== */
+header{position:fixed;top:0;left:0;width:100%;height:var(--header-h);z-index:1000;transition:background var(--transition),box-shadow var(--transition)}
+header.scrolled{background:rgba(15,15,26,.95);backdrop-filter:blur(12px);box-shadow:0 1px 20px rgba(0,0,0,.4)}
+header .container{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--accent-gold);letter-spacing:2px;text-transform:uppercase}
+.logo span{color:var(--text-heading)}
+nav ul{display:flex;gap:28px}
+nav a{color:var(--text-primary);font-size:.85rem;font-weight:500;text-transform:uppercase;letter-spacing:1px;position:relative;padding:4px 0}
+nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent-gold);transition:width var(--transition)}
+nav a:hover::after,nav a.active::after{width:100%}
+nav a:hover{color:var(--accent-gold)}
+.lang-switch{display:flex;gap:8px}
+.lang-switch button{background:none;border:1px solid var(--border-color);color:var(--text-secondary);padding:4px 10px;font-size:.75rem;cursor:pointer;font-family:var(--font-body);transition:all var(--transition);border-radius:3px}
+.lang-switch button.active,.lang-switch button:hover{background:var(--accent-gold);color:var(--bg-dark);border-color:var(--accent-gold)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.burger span{display:block;width:24px;height:2px;background:var(--text-primary);transition:all var(--transition)}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#0f0f1a 0%,#1a1a2e 40%,#0d1b2a 70%,#0f0f1a 100%)}
+#hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5}
+.hero-content{position:relative;z-index:1;max-width:800px;padding:0 24px}
+.hero-content h1{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:16px;letter-spacing:3px}
+.hero-content h1 .gold{color:var(--accent-gold)}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-secondary);margin-bottom:48px;font-weight:300}
+.hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .number{font-family:var(--font-heading);font-size:clamp(2rem,4vw,3.5rem);color:var(--accent-gold);font-weight:700;display:block}
+.hero-stat .label{font-size:.8rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);animation:bounce 2s infinite}
+.scroll-hint svg{width:24px;height:24px;stroke:var(--accent-gold);fill:none;stroke-width:2}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+
+/* ===== SECTIONS COMMON ===== */
+section{padding:100px 0}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:12px}
+.section-title .line{width:60px;height:3px;background:var(--accent-gold);margin:0 auto 16px}
+.section-title p{color:var(--text-secondary);max-width:600px;margin:0 auto;font-size:.95rem}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ===== ABOUT ===== */
+#about{background:var(--bg-section)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:60px}
+.about-text p{margin-bottom:16px;color:var(--text-secondary)}
+.about-image{height:360px;background:linear-gradient(135deg,var(--bg-card),#1e2a3a);border:1px solid var(--border-color);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:.9rem}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:40px}
+.value-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:32px;text-align:center;transition:all var(--transition)}
+.value-card:hover{transform:translateY(-4px);border-color:var(--accent-gold);box-shadow:0 8px 32px rgba(201,168,76,.1)}
+.value-card .icon{font-size:2rem;margin-bottom:16px}
+.value-card h3{font-size:1.2rem;margin-bottom:8px}
+.value-card p{font-size:.85rem;color:var(--text-secondary)}
+.timeline{position:relative;max-width:700px;margin:60px auto 0;padding-left:32px;border-left:2px solid var(--border-color)}
+.timeline-item{position:relative;margin-bottom:32px;padding-left:24px}
+.timeline-item::before{content:'';position:absolute;left:-39px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent-gold);border:3px solid var(--bg-section)}
+.timeline-item .year{font-family:var(--font-heading);font-size:1.3rem;color:var(--accent-gold);font-weight:700}
+.timeline-item p{color:var(--text-secondary);font-size:.9rem;margin-top:4px}
+
+/* ===== DEPOSITS ===== */
+#deposits{background:var(--bg-dark)}
+.deposits-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.kz-map{position:relative;padding:20px}
+.kz-map svg{width:100%;height:auto;max-height:400px}
+.deposit-cards{display:grid;gap:16px}
+.deposit-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:24px;transition:all var(--transition)}
+.deposit-card:hover{border-color:var(--accent-gold);box-shadow:0 4px 24px rgba(201,168,76,.08);transform:translateX(4px)}
+.deposit-card h3{font-size:1.1rem;margin-bottom:8px}
+.deposit-card .meta{display:flex;flex-wrap:wrap;gap:12px}
+.deposit-card .meta span{font-size:.8rem;color:var(--text-secondary);display:flex;align-items:center;gap:4px}
+.deposit-card .status{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.status-active{background:rgba(76,175,80,.15);color:#66bb6a}
+.status-explore{background:rgba(255,193,7,.15);color:#ffc107}
+.status-plan{background:rgba(33,150,243,.15);color:#42a5f5}
+
+/* ===== FINANCES ===== */
+#finances{background:var(--bg-section)}
+.finance-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-bottom:48px}
+.finance-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:28px;text-align:center;transition:all var(--transition)}
+.finance-card:hover{border-color:var(--accent-gold);transform:translateY(-4px)}
+.finance-card .value{font-family:var(--font-heading);font-size:2rem;color:var(--accent-gold);font-weight:700;display:block}
+.finance-card .label{font-size:.8rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.finance-card .change{font-size:.8rem;margin-top:8px}
+.change.up{color:#66bb6a}
+.change.down{color:#ef5350}
+.chart-container{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:32px;margin-bottom:32px}
+.chart-title{font-family:var(--font-heading);font-size:1.3rem;margin-bottom:24px;color:var(--text-heading)}
+.bar-chart{display:flex;align-items:flex-end;gap:16px;height:200px;padding-top:20px}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bar{width:100%;max-width:48px;background:linear-gradient(to top,var(--accent-copper),var(--accent-gold));border-radius:4px 4px 0 0;transition:height .8s ease;position:relative}
+.bar-label{font-size:.7rem;color:var(--text-secondary)}
+.bar-value{font-size:.7rem;color:var(--accent-gold);font-weight:600}
+.reports-row{display:flex;gap:16px;flex-wrap:wrap}
+.report-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:1px solid var(--border-color);border-radius:6px;color:var(--text-primary);font-family:var(--font-body);font-size:.85rem;cursor:pointer;background:var(--bg-card);transition:all var(--transition)}
+.report-btn:hover{border-color:var(--accent-gold);background:var(--accent-gold-dim)}
+.report-btn svg{width:18px;height:18px;stroke:var(--accent-gold);fill:none}
+
+/* ===== LEADERSHIP ===== */
+#leadership{background:var(--bg-dark)}
+.leaders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.leader-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;overflow:hidden;transition:all var(--transition)}
+.leader-card:hover{border-color:var(--accent-gold);transform:translateY(-6px);box-shadow:0 12px 40px rgba(201,168,76,.1)}
+.leader-photo{height:400px;background:linear-gradient(135deg,#1e2a3a,var(--bg-card));display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:.85rem;border-bottom:2px solid var(--accent-gold);overflow:hidden}
+.leader-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.about-image img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.leader-info{padding:20px}
+.leader-info h3{font-size:1.15rem;margin-bottom:4px}
+.leader-info .position{color:var(--accent-gold);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:10px;display:block}
+.leader-info p{font-size:.82rem;color:var(--text-secondary);line-height:1.6}
+
+/* ===== CAREERS ===== */
+#careers{background:var(--bg-section)}
+.filters{display:flex;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.filters select{background:var(--bg-card);border:1px solid var(--border-color);color:var(--text-primary);padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-size:.85rem;cursor:pointer;min-width:180px}
+.filters select:focus{outline:none;border-color:var(--accent-gold)}
+.jobs-grid{display:grid;gap:16px}
+.job-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:24px;display:flex;justify-content:space-between;align-items:center;transition:all var(--transition);flex-wrap:wrap;gap:16px}
+.job-card:hover{border-color:var(--accent-gold)}
+.job-card h3{font-size:1.05rem;margin-bottom:6px}
+.job-card .job-meta{display:flex;gap:16px;flex-wrap:wrap}
+.job-card .job-meta span{font-size:.8rem;color:var(--text-secondary)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:var(--accent-gold);color:var(--bg-dark);border:none;border-radius:6px;font-family:var(--font-body);font-size:.85rem;font-weight:600;cursor:pointer;transition:all var(--transition);text-transform:uppercase;letter-spacing:1px}
+.btn:hover{background:var(--accent-copper);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--accent-gold);color:var(--accent-gold)}
+.btn-outline:hover{background:var(--accent-gold);color:var(--bg-dark)}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;max-width:500px;width:100%;padding:36px;position:relative;max-height:90vh;overflow-y:auto}
+.modal h3{font-size:1.4rem;margin-bottom:24px}
+.modal .close-btn{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-secondary);font-size:1.5rem;cursor:pointer;line-height:1}
+.modal .close-btn:hover{color:var(--text-primary)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.8rem;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;background:var(--bg-dark);border:1px solid var(--border-color);border-radius:6px;color:var(--text-primary);font-family:var(--font-body);font-size:.9rem;transition:border-color var(--transition)}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent-gold)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-success{display:none;text-align:center;padding:24px}
+.form-success.show{display:block}
+.form-success .check{font-size:3rem;color:#66bb6a;margin-bottom:12px}
+
+/* ===== CONTACTS ===== */
+#contacts{background:var(--bg-dark)}
+.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-info-list{display:flex;flex-direction:column;gap:24px}
+.contact-item{display:flex;gap:16px;align-items:start}
+.contact-item .ci-icon{width:44px;height:44px;border-radius:8px;background:var(--accent-gold-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item .ci-icon svg{width:20px;height:20px;stroke:var(--accent-gold);fill:none}
+.contact-item h4{font-size:.95rem;margin-bottom:2px}
+.contact-item p{font-size:.85rem;color:var(--text-secondary)}
+.map-placeholder{height:220px;background:linear-gradient(135deg,#1e2a3a,var(--bg-card));border:1px solid var(--border-color);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);margin-top:24px}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.contact-form .form-group{margin-bottom:0}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg-section);border-top:1px solid var(--border-color);padding:48px 0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.footer-col h4{font-size:.9rem;margin-bottom:16px;color:var(--accent-gold)}
+.footer-col p{font-size:.82rem;color:var(--text-secondary);line-height:1.8}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul a{color:var(--text-secondary);font-size:.82rem}
+.footer-col ul a:hover{color:var(--accent-gold)}
+.social-links{display:flex;gap:12px;margin-top:16px}
+.social-links a{width:36px;height:36px;border:1px solid var(--border-color);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+.social-links a:hover{border-color:var(--accent-gold);background:var(--accent-gold-dim)}
+.social-links svg{width:16px;height:16px;stroke:var(--text-secondary);fill:none}
+.social-links a:hover svg{stroke:var(--accent-gold)}
+.footer-bottom{border-top:1px solid var(--border-color);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.75rem;color:var(--text-secondary)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+.deposits-wrapper{grid-template-columns:1fr}
+.kz-map{max-width:500px;margin:0 auto 32px}
+}
+@media(max-width:768px){
+nav ul{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(15,15,26,.98);flex-direction:column;align-items:center;justify-content:center;gap:24px;transform:translateX(100%);transition:transform .4s ease;z-index:999}
+nav ul.open{transform:translateX(0)}
+.burger{display:flex}
+.about-grid{grid-template-columns:1fr}
+.contacts-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.hero-stats{gap:24px}
+.job-card{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+section{padding:60px 0}
+.footer-grid{grid-template-columns:1fr}
+.hero-stats{flex-direction:column;gap:20px}
+.filters{flex-direction:column}
+.filters select{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+<div class="container">
+<a href="#hero" class="logo">Kaz<span>Metal</span></a>
+<nav>
+<ul id="navMenu">
+<li><a href="#hero" data-i18n="nav_home">Главная</a></li>
+<li><a href="#about" data-i18n="nav_about">О компании</a></li>
+<li><a href="#deposits" data-i18n="nav_deposits">Месторождения</a></li>
+<li><a href="#finances" data-i18n="nav_finances">Финансы</a></li>
+<li><a href="#leadership" data-i18n="nav_leadership">Руководство</a></li>
+<li><a href="#careers" data-i18n="nav_careers">Вакансии</a></li>
+<li><a href="#contacts" data-i18n="nav_contacts">Контакты</a></li>
+</ul>
+</nav>
+<div class="lang-switch">
+<button class="active" data-lang="ru">RU</button>
+<button data-lang="en">EN</button>
+<button data-lang="zh">中文</button>
+</div>
+<div class="burger" id="burger">
+<span></span><span></span><span></span>
+</div>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-content fade-in">
+<h1 data-i18n="hero_title">Сила <span class="gold">металла</span>,<br>мощь Казахстана</h1>
+<p class="hero-subtitle" data-i18n="hero_subtitle">Ведущая горнодобывающая и металлургическая компания с мировым масштабом операций</p>
+<div class="hero-stats">
+<div class="hero-stat">
+<span class="number" data-count="1998">0</span>
+<span class="label" data-i18n="hero_stat1">Год основания</span>
+</div>
+<div class="hero-stat">
+<span class="number" data-count="12" data-suffix="+" >0</span>
+<span class="label" data-i18n="hero_stat2">Месторождений</span>
+</div>
+<div class="hero-stat">
+<span class="number" data-count="8500" data-suffix="+">0</span>
+<span class="label" data-i18n="hero_stat3">Сотрудников</span>
+</div>
+<div class="hero-stat">
+<span class="number" data-count="3" data-suffix=".2 млн т">0</span>
+<span class="label" data-i18n="hero_stat4">Добыча руды в год</span>
+</div>
+</div>
+</div>
+<div class="scroll-hint">
+<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="section-title fade-in">
+<h2 data-i18n="about_title">О компании</h2>
+<div class="line"></div>
+<p data-i18n="about_subtitle">Четверть века лидерства в горнодобывающей отрасли Центральной Азии</p>
+</div>
+<div class="about-grid fade-in">
+<div class="about-text">
+<p data-i18n="about_p1">KazMetal Group — одна из крупнейших горнодобывающих и металлургических компаний Казахстана. Основанная в 1998 году, компания прошла путь от регионального оператора до вертикально интегрированного холдинга с активами по всей стране.</p>
+<p data-i18n="about_p2">Наши предприятия расположены в Карагандинской, Восточно-Казахстанской, Костанайской и Актюбинской областях. Мы добываем и перерабатываем медь, цинк, железную руду и редкоземельные металлы.</p>
+<p data-i18n="about_p3">Компания придерживается высочайших стандартов экологической безопасности и корпоративного управления, являясь ответственным участником экономического развития регионов присутствия.</p>
+</div>
+<div class="about-image"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Chuquicamata-003.jpg" alt="Mining production"></div>
+</div>
+
+<div class="section-title fade-in" style="margin-top:60px">
+<h2 data-i18n="values_title">Наши ценности</h2>
+<div class="line"></div>
+</div>
+<div class="values-grid">
+<div class="value-card fade-in">
+<div class="icon">⛏️</div>
+<h3 data-i18n="value1_title">Надёжность</h3>
+<p data-i18n="value1_text">Стабильные поставки и выполнение обязательств перед партнёрами и клиентами</p>
+</div>
+<div class="value-card fade-in">
+<div class="icon">🌿</div>
+<h3 data-i18n="value2_title">Экология</h3>
+<p data-i18n="value2_text">Минимизация воздействия на окружающую среду и рекультивация земель</p>
+</div>
+<div class="value-card fade-in">
+<div class="icon">💡</div>
+<h3 data-i18n="value3_title">Инновации</h3>
+<p data-i18n="value3_text">Внедрение передовых технологий добычи и переработки руды</p>
+</div>
+<div class="value-card fade-in">
+<div class="icon">🤝</div>
+<h3 data-i18n="value4_title">Люди</h3>
+<p data-i18n="value4_text">Безопасность, развитие и благополучие каждого сотрудника</p>
+</div>
+</div>
+
+<div class="section-title fade-in" style="margin-top:60px">
+<h2 data-i18n="history_title">История</h2>
+<div class="line"></div>
+</div>
+<div class="timeline fade-in">
+<div class="timeline-item"><span class="year">1998</span><p data-i18n="hist_1998">Основание компании. Приобретение первого медного рудника в Караганде</p></div>
+<div class="timeline-item"><span class="year">2003</span><p data-i18n="hist_2003">Запуск обогатительной фабрики и выход на экспортные рынки</p></div>
+<div class="timeline-item"><span class="year">2008</span><p data-i18n="hist_2008">Расширение портфеля: приобретение цинковых и железорудных активов</p></div>
+<div class="timeline-item"><span class="year">2014</span><p data-i18n="hist_2014">Модернизация производств и внедрение системы ISO 14001</p></div>
+<div class="timeline-item"><span class="year">2019</span><p data-i18n="hist_2019">Начало разработки месторождений редкоземельных металлов</p></div>
+<div class="timeline-item"><span class="year">2024</span><p data-i18n="hist_2024">Выручка компании превысила $1.2 млрд, штат — более 8500 человек</p></div>
+</div>
+</div>
+</section>
+
+<!-- DEPOSITS -->
+<section id="deposits">
+<div class="container">
+<div class="section-title fade-in">
+<h2 data-i18n="deposits_title">Месторождения</h2>
+<div class="line"></div>
+<p data-i18n="deposits_subtitle">География нашей деятельности охватывает ключевые горнорудные регионы Казахстана</p>
+</div>
+<div class="deposits-wrapper fade-in">
+<div class="kz-map">
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+<path d="M80 120 L160 60 L280 40 L400 30 L520 40 L620 70 L720 90 L750 140 L760 200 L740 260 L700 300 L620 340 L500 360 L380 350 L260 330 L160 290 L100 240 L60 190 Z" fill="none" stroke="var(--accent-gold)" stroke-width="2" opacity=".4"/>
+<circle cx="350" cy="200" r="8" fill="var(--accent-gold)" opacity=".8"><animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/></circle>
+<text x="365" y="205" fill="var(--accent-gold)" font-size="11" font-family="var(--font-body)">Караганда</text>
+<circle cx="580" cy="130" r="6" fill="var(--accent-copper)" opacity=".8"/>
+<text x="595" y="135" fill="var(--accent-copper)" font-size="11" font-family="var(--font-body)">Усть-Каменогорск</text>
+<circle cx="230" cy="180" r="6" fill="var(--accent-gold)" opacity=".8"/>
+<text x="245" y="185" fill="var(--accent-gold)" font-size="11" font-family="var(--font-body)">Костанай</text>
+<circle cx="180" cy="260" r="6" fill="var(--accent-copper)" opacity=".8"/>
+<text x="195" y="265" fill="var(--accent-copper)" font-size="11" font-family="var(--font-body)">Актобе</text>
+<circle cx="450" cy="160" r="5" fill="#42a5f5" opacity=".8"/>
+<text x="465" y="165" fill="#42a5f5" font-size="11" font-family="var(--font-body)">Экибастуз</text>
+</svg>
+</div>
+<div class="deposit-cards">
+<div class="deposit-card">
+<h3 data-i18n="dep1_name">Жезказганское месторождение</h3>
+<div class="meta">
+<span data-i18n="dep1_region">📍 Карагандинская обл.</span>
+<span data-i18n="dep1_type">🪨 Медная руда</span>
+<span class="status status-active" data-i18n="status_active">Добыча</span>
+</div>
+</div>
+<div class="deposit-card">
+<h3 data-i18n="dep2_name">Риддерское месторождение</h3>
+<div class="meta">
+<span data-i18n="dep2_region">📍 ВКО</span>
+<span data-i18n="dep2_type">🪨 Полиметаллы (Zn, Pb)</span>
+<span class="status status-active" data-i18n="status_active2">Добыча</span>
+</div>
+</div>
+<div class="deposit-card">
+<h3 data-i18n="dep3_name">Соколовско-Сарбайское</h3>
+<div class="meta">
+<span data-i18n="dep3_region">📍 Костанайская обл.</span>
+<span data-i18n="dep3_type">🪨 Железная руда</span>
+<span class="status status-active" data-i18n="status_active3">Добыча</span>
+</div>
+</div>
+<div class="deposit-card">
+<h3 data-i18n="dep4_name">Актогайское месторождение</h3>
+<div class="meta">
+<span data-i18n="dep4_region">📍 Актюбинская обл.</span>
+<span data-i18n="dep4_type">🪨 Хромовая руда</span>
+<span class="status status-explore" data-i18n="status_explore">Разведка</span>
+</div>
+</div>
+<div class="deposit-card">
+<h3 data-i18n="dep5_name">Бозшакольское месторождение</h3>
+<div class="meta">
+<span data-i18n="dep5_region">📍 Павлодарская обл.</span>
+<span data-i18n="dep5_type">🪨 Редкоземельные</span>
+<span class="status status-plan" data-i18n="status_plan">Проект</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FINANCES -->
+<section id="finances">
+<div class="container">
+<div class="section-title fade-in">
+<h2 data-i18n="fin_title">Финансы</h2>
+<div class="line"></div>
+<p data-i18n="fin_subtitle">Ключевые финансовые показатели и отчётность</p>
+</div>
+<div class="finance-cards fade-in">
+<div class="finance-card">
+<span class="value">$1.2B</span>
+<span class="label" data-i18n="fin_revenue">Выручка</span>
+<span class="change up">▲ 12.4%</span>
+</div>
+<div class="finance-card">
+<span class="value">$340M</span>
+<span class="label" data-i18n="fin_ebitda">EBITDA</span>
+<span class="change up">▲ 8.7%</span>
+</div>
+<div class="finance-card">
+<span class="value">$180M</span>
+<span class="label" data-i18n="fin_profit">Чистая прибыль</span>
+<span class="change up">▲ 15.2%</span>
+</div>
+<div class="finance-card">
+<span class="value">$2.8B</span>
+<span class="label" data-i18n="fin_assets">Активы</span>
+<span class="change up">▲ 5.1%</span>
+</div>
+</div>
+<div class="chart-container fade-in">
+<div class="chart-title" data-i18n="fin_chart_title">Выручка по годам ($ млн)</div>
+<div class="bar-chart" id="barChart">
+<div class="bar-group"><div class="bar-value">620</div><div class="bar" style="height:52%"></div><div class="bar-label">2019</div></div>
+<div class="bar-group"><div class="bar-value">580</div><div class="bar" style="height:48%"></div><div class="bar-label">2020</div></div>
+<div class="bar-group"><div class="bar-value">750</div><div class="bar" style="height:63%"></div><div class="bar-label">2021</div></div>
+<div class="bar-group"><div class="bar-value">890</div><div class="bar" style="height:74%"></div><div class="bar-label">2022</div></div>
+<div class="bar-group"><div class="bar-value">1050</div><div class="bar" style="height:88%"></div><div class="bar-label">2023</div></div>
+<div class="bar-group"><div class="bar-value">1200</div><div class="bar" style="height:100%"></div><div class="bar-label">2024</div></div>
+</div>
+</div>
+<div class="reports-row fade-in">
+<a href="#" class="report-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span data-i18n="report_2024">Годовой отчёт 2024 (PDF)</span></a>
+<a href="#" class="report-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span data-i18n="report_2023">Годовой отчёт 2023 (PDF)</span></a>
+<a href="#" class="report-btn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span data-i18n="report_2022">Годовой отчёт 2022 (PDF)</span></a>
+</div>
+</div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+<div class="container">
+<div class="section-title fade-in">
+<h2 data-i18n="lead_title">Руководство</h2>
+<div class="line"></div>
+<p data-i18n="lead_subtitle">Команда профессионалов с многолетним опытом в горнодобывающей отрасли</p>
+</div>
+<div class="leaders-grid" style="max-width:400px;margin:0 auto">
+<div class="leader-card fade-in">
+<div class="leader-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/%D0%90%D0%B9%D0%B3%D0%B0%D0%B7%D1%8B_%D0%9A%D1%83%D1%81%D0%B0%D0%B8%D0%BD%D0%BE%D0%B2.jpg" alt="Айгазы Кусаинов"></div>
+<div class="leader-info">
+<h3 data-i18n="lead7_name">Айгазы Кусаинов</h3>
+<span class="position" data-i18n="lead7_pos">Член Совета директоров</span>
+<p data-i18n="lead7_bio">Основатель Verum Group и Charterhouse Kazakhstan. Предприниматель, инвестор, кандидат экономических наук. Входит в список 50 самых влиятельных бизнесменов Казахстана по версии Forbes.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers">
+<div class="container">
+<div class="section-title fade-in">
+<h2 data-i18n="careers_title">Вакансии</h2>
+<div class="line"></div>
+<p data-i18n="careers_subtitle">Присоединяйтесь к команде лидеров отрасли</p>
+</div>
+<div class="filters fade-in">
+<select id="filterCity">
+<option value="" data-i18n="filter_all_cities">Все города</option>
+<option value="karaganda" data-i18n="city_karaganda">Караганда</option>
+<option value="astana" data-i18n="city_astana">Астана</option>
+<option value="ust" data-i18n="city_ust">Усть-Каменогорск</option>
+<option value="kostanay" data-i18n="city_kostanay">Костанай</option>
+</select>
+<select id="filterDept">
+<option value="" data-i18n="filter_all_depts">Все отделы</option>
+<option value="production" data-i18n="dept_production">Производство</option>
+<option value="engineering" data-i18n="dept_engineering">Инжиниринг</option>
+<option value="finance" data-i18n="dept_finance">Финансы</option>
+<option value="hr" data-i18n="dept_hr">HR</option>
+</select>
+</div>
+<div class="jobs-grid fade-in" id="jobsGrid">
+<div class="job-card" data-city="karaganda" data-dept="production">
+<div>
+<h3 data-i18n="job1_title">Горный инженер</h3>
+<div class="job-meta">
+<span data-i18n="job1_city">📍 Караганда</span>
+<span data-i18n="job1_dept">🏭 Производство</span>
+<span data-i18n="job1_type">📄 Полная занятость</span>
+</div>
+</div>
+<button class="btn btn-outline apply-btn" data-i18n="btn_apply">Откликнуться</button>
+</div>
+<div class="job-card" data-city="ust" data-dept="engineering">
+<div>
+<h3 data-i18n="job2_title">Инженер-металлург</h3>
+<div class="job-meta">
+<span data-i18n="job2_city">📍 Усть-Каменогорск</span>
+<span data-i18n="job2_dept">🔧 Инжиниринг</span>
+<span data-i18n="job2_type">📄 Полная занятость</span>
+</div>
+</div>
+<button class="btn btn-outline apply-btn" data-i18n="btn_apply2">Откликнуться</button>
+</div>
+<div class="job-card" data-city="astana" data-dept="finance">
+<div>
+<h3 data-i18n="job3_title">Финансовый аналитик</h3>
+<div class="job-meta">
+<span data-i18n="job3_city">📍 Астана</span>
+<span data-i18n="job3_dept">💼 Финансы</span>
+<span data-i18n="job3_type">📄 Полная занятость</span>
+</div>
+</div>
+<button class="btn btn-outline apply-btn" data-i18n="btn_apply3">Откликнуться</button>
+</div>
+<div class="job-card" data-city="karaganda" data-dept="engineering">
+<div>
+<h3 data-i18n="job4_title">Геолог-разведчик</h3>
+<div class="job-meta">
+<span data-i18n="job4_city">📍 Караганда</span>
+<span data-i18n="job4_dept">🔧 Инжиниринг</span>
+<span data-i18n="job4_type">📄 Полная занятость</span>
+</div>
+</div>
+<button class="btn btn-outline apply-btn" data-i18n="btn_apply4">Откликнуться</button>
+</div>
+<div class="job-card" data-city="kostanay" data-dept="production">
+<div>
+<h3 data-i18n="job5_title">Оператор обогатительной фабрики</h3>
+<div class="job-meta">
+<span data-i18n="job5_city">📍 Костанай</span>
+<span data-i18n="job5_dept">🏭 Производство</span>
+<span data-i18n="job5_type">📄 Вахта</span>
+</div>
+</div>
+<button class="btn btn-outline apply-btn" data-i18n="btn_apply5">Откликнуться</button>
+</div>
+<div class="job-card" data-city="astana" data-dept="hr">
+<div>
+<h3 data-i18n="job6_title">HR-менеджер</h3>
+<div class="job-meta">
+<span data-i18n="job6_city">📍 Астана</span>
+<span data-i18n="job6_dept">👥 HR</span>
+<span data-i18n="job6_type">📄 Полная занятость</span>
+</div>
+</div>
+<button class="btn btn-outline apply-btn" data-i18n="btn_apply6">Откликнуться</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay" id="applyModal">
+<div class="modal">
+<button class="close-btn" id="closeApply">&times;</button>
+<h3 data-i18n="modal_apply_title">Отклик на вакансию</h3>
+<form id="applyForm">
+<div class="form-group">
+<label data-i18n="form_name">Имя</label>
+<input type="text" required data-i18n-placeholder="form_name_ph" placeholder="Ваше полное имя">
+</div>
+<div class="form-group">
+<label data-i18n="form_email">Email</label>
+<input type="email" required placeholder="email@example.com">
+</div>
+<div class="form-group">
+<label data-i18n="form_phone">Телефон</label>
+<input type="tel" placeholder="+7 (___) ___-__-__">
+</div>
+<div class="form-group">
+<label data-i18n="form_message">Сопроводительное письмо</label>
+<textarea data-i18n-placeholder="form_message_ph" placeholder="Расскажите о себе и вашем опыте..."></textarea>
+</div>
+<button type="submit" class="btn" style="width:100%" data-i18n="btn_send">Отправить</button>
+</form>
+<div class="form-success" id="applySuccess">
+<div class="check">✓</div>
+<p data-i18n="form_success">Ваш отклик успешно отправлен! Мы свяжемся с вами в ближайшее время.</p>
+</div>
+</div>
+</div>
+
+<!-- CONTACTS -->
+<section id="contacts">
+<div class="container">
+<div class="section-title fade-in">
+<h2 data-i18n="contacts_title">Контакты</h2>
+<div class="line"></div>
+<p data-i18n="contacts_subtitle">Свяжитесь с нами для получения дополнительной информации</p>
+</div>
+<div class="contacts-grid fade-in">
+<div>
+<div class="contact-info-list">
+<div class="contact-item">
+<div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+<div><h4 data-i18n="contact_address_label">Адрес</h4><p data-i18n="contact_address">010000, Казахстан, г. Астана,<br>пр. Мангилик Ел, 55/20, БЦ «Алтын Орда», 12 этаж</p></div>
+</div>
+<div class="contact-item">
+<div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+<div><h4 data-i18n="contact_phone_label">Телефон</h4><p>+7 (7172) 55-88-00</p></div>
+</div>
+<div class="contact-item">
+<div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+<div><h4>Email</h4><p>info@kazmetal.kz</p></div>
+</div>
+<div class="contact-item">
+<div class="ci-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+<div><h4 data-i18n="contact_hours_label">Режим работы</h4><p data-i18n="contact_hours">Пн–Пт: 9:00 – 18:00</p></div>
+</div>
+</div>
+<div class="map-placeholder" data-i18n="placeholder_map">[ Карта ]</div>
+</div>
+<div>
+<form class="contact-form" id="contactForm">
+<div class="form-group">
+<label data-i18n="form_name2">Имя</label>
+<input type="text" required data-i18n-placeholder="form_name_ph" placeholder="Ваше имя">
+</div>
+<div class="form-group">
+<label data-i18n="form_email2">Email</label>
+<input type="email" required placeholder="email@example.com">
+</div>
+<div class="form-group">
+<label data-i18n="form_subject">Тема</label>
+<input type="text" data-i18n-placeholder="form_subject_ph" placeholder="Тема обращения">
+</div>
+<div class="form-group">
+<label data-i18n="form_msg">Сообщение</label>
+<textarea rows="5" required data-i18n-placeholder="form_msg_ph" placeholder="Ваше сообщение..."></textarea>
+</div>
+<button type="submit" class="btn" style="width:100%" data-i18n="btn_send2">Отправить</button>
+</form>
+<div class="form-success" id="contactSuccess">
+<div class="check">✓</div>
+<p data-i18n="contact_success">Сообщение отправлено! Мы ответим вам в течение 24 часов.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<a href="#hero" class="logo" style="display:inline-block;margin-bottom:12px">Kaz<span>Metal</span></a>
+<p data-i18n="footer_desc">Ведущая горнодобывающая и металлургическая компания Казахстана. Надёжный партнёр и ответственный работодатель.</p>
+<div class="social-links">
+<a href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+<a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M21 5L2 12.5l7 1M21 5l-2.5 15L9 13.5M21 5L9 13.5m0 0V19l3.249-3.277"/></svg></a>
+</div>
+</div>
+<div class="footer-col">
+<h4 data-i18n="footer_nav">Навигация</h4>
+<ul>
+<li><a href="#about" data-i18n="nav_about2">О компании</a></li>
+<li><a href="#deposits" data-i18n="nav_deposits2">Месторождения</a></li>
+<li><a href="#finances" data-i18n="nav_finances2">Финансы</a></li>
+<li><a href="#leadership" data-i18n="nav_leadership2">Руководство</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4 data-i18n="footer_info">Информация</h4>
+<ul>
+<li><a href="#" data-i18n="footer_privacy">Политика конфиденциальности</a></li>
+<li><a href="#" data-i18n="footer_terms">Условия использования</a></li>
+<li><a href="#" data-i18n="footer_compliance">Комплаенс</a></li>
+<li><a href="#" data-i18n="footer_esg">ESG отчётность</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4 data-i18n="footer_contacts">Контакты</h4>
+<ul>
+<li><a href="tel:+77172558800">+7 (7172) 55-88-00</a></li>
+<li><a href="mailto:info@kazmetal.kz">info@kazmetal.kz</a></li>
+<li><a href="#" data-i18n="footer_press">Пресс-служба</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2024 KazMetal Group. <span data-i18n="footer_rights">Все права защищены.</span></p>
+<p data-i18n="footer_legal">ТОО «КазМетал Групп» | БИН 980740001234</p>
+</div>
+</div>
+</footer>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {
+ru: {
+nav_home:'Главная', nav_about:'О компании', nav_deposits:'Месторождения', nav_finances:'Финансы', nav_leadership:'Руководство', nav_careers:'Вакансии', nav_contacts:'Контакты',
+hero_title:'Сила <span class="gold">металла</span>,<br>мощь Казахстана', hero_subtitle:'Ведущая горнодобывающая и металлургическая компания с мировым масштабом операций',
+hero_stat1:'Год основания', hero_stat2:'Месторождений', hero_stat3:'Сотрудников', hero_stat4:'Добыча руды в год',
+about_title:'О компании', about_subtitle:'Четверть века лидерства в горнодобывающей отрасли Центральной Азии',
+about_p1:'KazMetal Group — одна из крупнейших горнодобывающих и металлургических компаний Казахстана. Основанная в 1998 году, компания прошла путь от регионального оператора до вертикально интегрированного холдинга с активами по всей стране.',
+about_p2:'Наши предприятия расположены в Карагандинской, Восточно-Казахстанской, Костанайской и Актюбинской областях. Мы добываем и перерабатываем медь, цинк, железную руду и редкоземельные металлы.',
+about_p3:'Компания придерживается высочайших стандартов экологической безопасности и корпоративного управления, являясь ответственным участником экономического развития регионов присутствия.',
+placeholder_photo:'[ Фото производства ]',
+values_title:'Наши ценности', value1_title:'Надёжность', value1_text:'Стабильные поставки и выполнение обязательств перед партнёрами и клиентами', value2_title:'Экология', value2_text:'Минимизация воздействия на окружающую среду и рекультивация земель', value3_title:'Инновации', value3_text:'Внедрение передовых технологий добычи и переработки руды', value4_title:'Люди', value4_text:'Безопасность, развитие и благополучие каждого сотрудника',
+history_title:'История',
+hist_1998:'Основание компании. Приобретение первого медного рудника в Караганде', hist_2003:'Запуск обогатительной фабрики и выход на экспортные рынки', hist_2008:'Расширение портфеля: приобретение цинковых и железорудных активов', hist_2014:'Модернизация производств и внедрение системы ISO 14001', hist_2019:'Начало разработки месторождений редкоземельных металлов', hist_2024:'Выручка компании превысила $1.2 млрд, штат — более 8500 человек',
+deposits_title:'Месторождения', deposits_subtitle:'География нашей деятельности охватывает ключевые горнорудные регионы Казахстана',
+dep1_name:'Жезказганское месторождение', dep1_region:'📍 Карагандинская обл.', dep1_type:'🪨 Медная руда',
+dep2_name:'Риддерское месторождение', dep2_region:'📍 ВКО', dep2_type:'🪨 Полиметаллы (Zn, Pb)',
+dep3_name:'Соколовско-Сарбайское', dep3_region:'📍 Костанайская обл.', dep3_type:'🪨 Железная руда',
+dep4_name:'Актогайское месторождение', dep4_region:'📍 Актюбинская обл.', dep4_type:'🪨 Хромовая руда',
+dep5_name:'Бозшакольское месторождение', dep5_region:'📍 Павлодарская обл.', dep5_type:'🪨 Редкоземельные',
+status_active:'Добыча', status_active2:'Добыча', status_active3:'Добыча', status_explore:'Разведка', status_plan:'Проект',
+fin_title:'Финансы', fin_subtitle:'Ключевые финансовые показатели и отчётность',
+fin_revenue:'Выручка', fin_ebitda:'EBITDA', fin_profit:'Чистая прибыль', fin_assets:'Активы',
+fin_chart_title:'Выручка по годам ($ млн)',
+report_2024:'Годовой отчёт 2024 (PDF)', report_2023:'Годовой отчёт 2023 (PDF)', report_2022:'Годовой отчёт 2022 (PDF)',
+lead_title:'Руководство', lead_subtitle:'Команда профессионалов с многолетним опытом в горнодобывающей отрасли',
+lead1_name:'Ержан Касымов', lead1_pos:'Председатель Совета директоров', lead1_bio:'Более 25 лет в горнодобывающей отрасли. Руководил крупнейшими инвестиционными проектами в Центральной Азии.',
+lead2_name:'Айгуль Нурланова', lead2_pos:'Генеральный директор', lead2_bio:'MBA Назарбаев Университет. 15 лет опыта в управлении промышленными предприятиями.',
+lead3_name:'Дмитрий Волков', lead3_pos:'Финансовый директор', lead3_bio:'Эксперт в области корпоративных финансов и привлечения капитала. Ранее — Goldman Sachs и Казкоммерцбанк.',
+lead4_name:'Бауыржан Сейтов', lead4_pos:'Технический директор', lead4_bio:'Доктор технических наук. Специализация — обогащение полезных ископаемых и промышленная автоматизация.',
+lead5_name:'Марат Ибрагимов', lead5_pos:'Директор по устойчивому развитию', lead5_bio:'Специалист в области ESG и экологического менеджмента. Автор корпоративной стратегии декарбонизации.',
+lead6_name:'Лариса Жумабаева', lead6_pos:'Директор по персоналу', lead6_bio:'20 лет в HR-менеджменте крупных промышленных компаний. Программы обучения и развития талантов.',
+lead7_name:'Айгазы Кусаинов', lead7_pos:'Член Совета директоров', lead7_bio:'Основатель Verum Group и Charterhouse Kazakhstan. Предприниматель, инвестор, кандидат экономических наук. Входит в список 50 самых влиятельных бизнесменов Казахстана по версии Forbes.',
+careers_title:'Вакансии', careers_subtitle:'Присоединяйтесь к команде лидеров отрасли',
+filter_all_cities:'Все города', city_karaganda:'Караганда', city_astana:'Астана', city_ust:'Усть-Каменогорск', city_kostanay:'Костанай',
+filter_all_depts:'Все отделы', dept_production:'Производство', dept_engineering:'Инжиниринг', dept_finance:'Финансы', dept_hr:'HR',
+job1_title:'Горный инженер', job1_city:'📍 Караганда', job1_dept:'🏭 Производство', job1_type:'📄 Полная занятость',
+job2_title:'Инженер-металлург', job2_city:'📍 Усть-Каменогорск', job2_dept:'🔧 Инжиниринг', job2_type:'📄 Полная занятость',
+job3_title:'Финансовый аналитик', job3_city:'📍 Астана', job3_dept:'💼 Финансы', job3_type:'📄 Полная занятость',
+job4_title:'Геолог-разведчик', job4_city:'📍 Караганда', job4_dept:'🔧 Инжиниринг', job4_type:'📄 Полная занятость',
+job5_title:'Оператор обогатительной фабрики', job5_city:'📍 Костанай', job5_dept:'🏭 Производство', job5_type:'📄 Вахта',
+job6_title:'HR-менеджер', job6_city:'📍 Астана', job6_dept:'👥 HR', job6_type:'📄 Полная занятость',
+btn_apply:'Откликнуться', btn_apply2:'Откликнуться', btn_apply3:'Откликнуться', btn_apply4:'Откликнуться', btn_apply5:'Откликнуться', btn_apply6:'Откликнуться',
+modal_apply_title:'Отклик на вакансию',
+form_name:'Имя', form_name_ph:'Ваше полное имя', form_email:'Email', form_phone:'Телефон', form_message:'Сопроводительное письмо', form_message_ph:'Расскажите о себе и вашем опыте...',
+btn_send:'Отправить', form_success:'Ваш отклик успешно отправлен! Мы свяжемся с вами в ближайшее время.',
+contacts_title:'Контакты', contacts_subtitle:'Свяжитесь с нами для получения дополнительной информации',
+contact_address_label:'Адрес', contact_address:'010000, Казахстан, г. Астана,<br>пр. Мангилик Ел, 55/20, БЦ «Алтын Орда», 12 этаж',
+contact_phone_label:'Телефон', contact_hours_label:'Режим работы', contact_hours:'Пн–Пт: 9:00 – 18:00',
+placeholder_map:'[ Карта ]',
+form_name2:'Имя', form_email2:'Email', form_subject:'Тема', form_subject_ph:'Тема обращения', form_msg:'Сообщение', form_msg_ph:'Ваше сообщение...',
+btn_send2:'Отправить', contact_success:'Сообщение отправлено! Мы ответим вам в течение 24 часов.',
+footer_desc:'Ведущая горнодобывающая и металлургическая компания Казахстана. Надёжный партнёр и ответственный работодатель.',
+footer_nav:'Навигация', nav_about2:'О компании', nav_deposits2:'Месторождения', nav_finances2:'Финансы', nav_leadership2:'Руководство',
+footer_info:'Информация', footer_privacy:'Политика конфиденциальности', footer_terms:'Условия использования', footer_compliance:'Комплаенс', footer_esg:'ESG отчётность',
+footer_contacts:'Контакты', footer_press:'Пресс-служба',
+footer_rights:'Все права защищены.', footer_legal:'ТОО «КазМетал Групп» | БИН 980740001234'
+},
+en: {
+nav_home:'Home', nav_about:'About', nav_deposits:'Deposits', nav_finances:'Finances', nav_leadership:'Leadership', nav_careers:'Careers', nav_contacts:'Contacts',
+hero_title:'The Power of <span class="gold">Metal</span>,<br>the Strength of Kazakhstan', hero_subtitle:'A leading mining and metallurgical company with global-scale operations',
+hero_stat1:'Year Founded', hero_stat2:'Deposits', hero_stat3:'Employees', hero_stat4:'Ore Mined per Year',
+about_title:'About', about_subtitle:'A quarter century of leadership in Central Asian mining',
+about_p1:'KazMetal Group is one of Kazakhstan\'s largest mining and metallurgical companies. Founded in 1998, it has grown from a regional operator into a vertically integrated holding with assets across the country.',
+about_p2:'Our facilities are located in Karaganda, East Kazakhstan, Kostanay, and Aktobe regions. We extract and process copper, zinc, iron ore, and rare earth metals.',
+about_p3:'The company adheres to the highest standards of environmental safety and corporate governance, being a responsible contributor to the economic development of its regions.',
+placeholder_photo:'[ Production Photo ]',
+values_title:'Our Values', value1_title:'Reliability', value1_text:'Stable deliveries and fulfillment of obligations to partners and clients', value2_title:'Ecology', value2_text:'Minimizing environmental impact and land reclamation', value3_title:'Innovation', value3_text:'Implementing advanced mining and ore processing technologies', value4_title:'People', value4_text:'Safety, development, and well-being of every employee',
+history_title:'History',
+hist_1998:'Company founded. Acquisition of the first copper mine in Karaganda', hist_2003:'Launch of the processing plant and entry into export markets', hist_2008:'Portfolio expansion: acquisition of zinc and iron ore assets', hist_2014:'Production modernization and ISO 14001 implementation', hist_2019:'Start of rare earth metal deposit development', hist_2024:'Company revenue exceeded $1.2 billion, staff over 8,500',
+deposits_title:'Deposits', deposits_subtitle:'Our operations cover key mining regions across Kazakhstan',
+dep1_name:'Zhezkazgan Deposit', dep1_region:'📍 Karaganda Region', dep1_type:'🪨 Copper Ore',
+dep2_name:'Ridder Deposit', dep2_region:'📍 East Kazakhstan', dep2_type:'🪨 Polymetals (Zn, Pb)',
+dep3_name:'Sokolovsko-Sarbai', dep3_region:'📍 Kostanay Region', dep3_type:'🪨 Iron Ore',
+dep4_name:'Aktogay Deposit', dep4_region:'📍 Aktobe Region', dep4_type:'🪨 Chromite Ore',
+dep5_name:'Bozshakol Deposit', dep5_region:'📍 Pavlodar Region', dep5_type:'🪨 Rare Earth',
+status_active:'Mining', status_active2:'Mining', status_active3:'Mining', status_explore:'Exploration', status_plan:'Project',
+fin_title:'Finances', fin_subtitle:'Key financial metrics and reporting',
+fin_revenue:'Revenue', fin_ebitda:'EBITDA', fin_profit:'Net Profit', fin_assets:'Assets',
+fin_chart_title:'Revenue by Year ($ mln)',
+report_2024:'Annual Report 2024 (PDF)', report_2023:'Annual Report 2023 (PDF)', report_2022:'Annual Report 2022 (PDF)',
+lead_title:'Leadership', lead_subtitle:'A team of professionals with decades of mining industry experience',
+lead1_name:'Yerzhan Kassymov', lead1_pos:'Chairman of the Board', lead1_bio:'Over 25 years in the mining industry. Led major investment projects across Central Asia.',
+lead2_name:'Aigul Nurlanova', lead2_pos:'Chief Executive Officer', lead2_bio:'MBA from Nazarbayev University. 15 years of industrial enterprise management experience.',
+lead3_name:'Dmitry Volkov', lead3_pos:'Chief Financial Officer', lead3_bio:'Expert in corporate finance and capital raising. Previously at Goldman Sachs and Kazkommertsbank.',
+lead4_name:'Bauyrzhan Seitov', lead4_pos:'Chief Technical Officer', lead4_bio:'PhD in Engineering. Specialization in mineral processing and industrial automation.',
+lead5_name:'Marat Ibragimov', lead5_pos:'Chief Sustainability Officer', lead5_bio:'Expert in ESG and environmental management. Author of the corporate decarbonization strategy.',
+lead6_name:'Larisa Zhumabayeva', lead6_pos:'Chief People Officer', lead6_bio:'20 years in HR management at major industrial companies. Talent development programs.',
+lead7_name:'Aigazy Kussainov', lead7_pos:'Board Member', lead7_bio:'Founder of Verum Group and Charterhouse Kazakhstan. Entrepreneur, investor, PhD in Economics. Featured in Forbes Kazakhstan\'s 50 most influential businessmen.',
+careers_title:'Careers', careers_subtitle:'Join the industry leaders\' team',
+filter_all_cities:'All Cities', city_karaganda:'Karaganda', city_astana:'Astana', city_ust:'Ust-Kamenogorsk', city_kostanay:'Kostanay',
+filter_all_depts:'All Departments', dept_production:'Production', dept_engineering:'Engineering', dept_finance:'Finance', dept_hr:'HR',
+job1_title:'Mining Engineer', job1_city:'📍 Karaganda', job1_dept:'🏭 Production', job1_type:'📄 Full-time',
+job2_title:'Metallurgical Engineer', job2_city:'📍 Ust-Kamenogorsk', job2_dept:'🔧 Engineering', job2_type:'📄 Full-time',
+job3_title:'Financial Analyst', job3_city:'📍 Astana', job3_dept:'💼 Finance', job3_type:'📄 Full-time',
+job4_title:'Exploration Geologist', job4_city:'📍 Karaganda', job4_dept:'🔧 Engineering', job4_type:'📄 Full-time',
+job5_title:'Processing Plant Operator', job5_city:'📍 Kostanay', job5_dept:'🏭 Production', job5_type:'📄 Rotational',
+job6_title:'HR Manager', job6_city:'📍 Astana', job6_dept:'👥 HR', job6_type:'📄 Full-time',
+btn_apply:'Apply', btn_apply2:'Apply', btn_apply3:'Apply', btn_apply4:'Apply', btn_apply5:'Apply', btn_apply6:'Apply',
+modal_apply_title:'Job Application',
+form_name:'Name', form_name_ph:'Your full name', form_email:'Email', form_phone:'Phone', form_message:'Cover Letter', form_message_ph:'Tell us about yourself and your experience...',
+btn_send:'Submit', form_success:'Your application has been submitted! We will contact you shortly.',
+contacts_title:'Contacts', contacts_subtitle:'Get in touch for more information',
+contact_address_label:'Address', contact_address:'010000, Kazakhstan, Astana,<br>Mangilik El Ave. 55/20, Altyn Orda BC, 12th floor',
+contact_phone_label:'Phone', contact_hours_label:'Working Hours', contact_hours:'Mon–Fri: 9:00 AM – 6:00 PM',
+placeholder_map:'[ Map ]',
+form_name2:'Name', form_email2:'Email', form_subject:'Subject', form_subject_ph:'Subject of inquiry', form_msg:'Message', form_msg_ph:'Your message...',
+btn_send2:'Submit', contact_success:'Message sent! We will respond within 24 hours.',
+footer_desc:'Kazakhstan\'s leading mining and metallurgical company. A reliable partner and responsible employer.',
+footer_nav:'Navigation', nav_about2:'About', nav_deposits2:'Deposits', nav_finances2:'Finances', nav_leadership2:'Leadership',
+footer_info:'Information', footer_privacy:'Privacy Policy', footer_terms:'Terms of Use', footer_compliance:'Compliance', footer_esg:'ESG Reporting',
+footer_contacts:'Contacts', footer_press:'Press Office',
+footer_rights:'All rights reserved.', footer_legal:'KazMetal Group LLP | BIN 980740001234'
+},
+zh: {
+nav_home:'首页', nav_about:'关于我们', nav_deposits:'矿藏', nav_finances:'财务', nav_leadership:'管理层', nav_careers:'招聘', nav_contacts:'联系我们',
+hero_title:'<span class="gold">金属</span>的力量，<br>哈萨克斯坦的力量', hero_subtitle:'拥有全球运营规模的领先矿业和冶金公司',
+hero_stat1:'成立年份', hero_stat2:'矿藏数量', hero_stat3:'员工人数', hero_stat4:'年矿石产量',
+about_title:'关于我们', about_subtitle:'中亚矿业领域四分之一世纪的领导地位',
+about_p1:'KazMetal集团是哈萨克斯坦最大的矿业和冶金公司之一。公司成立于1998年，已从区域运营商发展成为在全国拥有资产的垂直整合控股公司。',
+about_p2:'我们的企业位于卡拉干达州、东哈萨克斯坦州、科斯塔奈州和阿克托别州。我们开采和加工铜、锌、铁矿石和稀土金属。',
+about_p3:'公司坚持最高的环境安全和公司治理标准，是所在地区经济发展的负责任参与者。',
+placeholder_photo:'[ 生产照片 ]',
+values_title:'我们的价值观', value1_title:'可靠性', value1_text:'稳定的供应和对合作伙伴及客户的义务履行', value2_title:'生态', value2_text:'最大限度减少对环境的影响和土地复垦', value3_title:'创新', value3_text:'引进先进的采矿和矿石加工技术', value4_title:'人才', value4_text:'每位员工的安全、发展和福祉',
+history_title:'历史',
+hist_1998:'公司成立。收购卡拉干达第一座铜矿', hist_2003:'选矿厂投产，进入出口市场', hist_2008:'扩大资产组合：收购锌矿和铁矿资产', hist_2014:'生产现代化和ISO 14001体系引入', hist_2019:'开始开发稀土金属矿藏', hist_2024:'公司收入超过12亿美元，员工超过8500人',
+deposits_title:'矿藏', deposits_subtitle:'我们的业务覆盖哈萨克斯坦主要矿业地区',
+dep1_name:'杰兹卡兹甘矿藏', dep1_region:'📍 卡拉干达州', dep1_type:'🪨 铜矿石',
+dep2_name:'里德尔矿藏', dep2_region:'📍 东哈州', dep2_type:'🪨 多金属 (Zn, Pb)',
+dep3_name:'索科洛夫-萨尔拜矿藏', dep3_region:'📍 科斯塔奈州', dep3_type:'🪨 铁矿石',
+dep4_name:'阿克托盖矿藏', dep4_region:'📍 阿克托别州', dep4_type:'🪨 铬矿石',
+dep5_name:'博兹沙科尔矿藏', dep5_region:'📍 巴甫洛达尔州', dep5_type:'🪨 稀土',
+status_active:'开采中', status_active2:'开采中', status_active3:'开采中', status_explore:'勘探中', status_plan:'规划中',
+fin_title:'财务', fin_subtitle:'关键财务指标和报告',
+fin_revenue:'收入', fin_ebitda:'EBITDA', fin_profit:'净利润', fin_assets:'资产',
+fin_chart_title:'各年收入（百万美元）',
+report_2024:'2024年度报告 (PDF)', report_2023:'2023年度报告 (PDF)', report_2022:'2022年度报告 (PDF)',
+lead_title:'管理层', lead_subtitle:'拥有数十年矿业经验的专业团队',
+lead1_name:'叶尔然·卡瑟莫夫', lead1_pos:'董事会主席', lead1_bio:'在矿业领域拥有超过25年的经验。领导了中亚地区最大的投资项目。',
+lead2_name:'艾古丽·努尔兰诺娃', lead2_pos:'首席执行官', lead2_bio:'纳扎尔巴耶夫大学MBA。15年工业企业管理经验。',
+lead3_name:'德米特里·沃尔科夫', lead3_pos:'首席财务官', lead3_bio:'企业融资和资本筹集专家。曾任职于高盛和哈萨克商业银行。',
+lead4_name:'巴乌尔然·赛托夫', lead4_pos:'首席技术官', lead4_bio:'工程学博士。专注于矿物加工和工业自动化。',
+lead5_name:'马拉特·伊布拉吉莫夫', lead5_pos:'可持续发展总监', lead5_bio:'ESG和环境管理专家。企业脱碳战略的制定者。',
+lead6_name:'拉丽莎·朱马巴耶娃', lead6_pos:'人力资源总监', lead6_bio:'20年大型工业企业人力资源管理经验。人才培训和发展项目。',
+lead7_name:'艾加兹·库赛诺夫', lead7_pos:'董事会成员', lead7_bio:'Verum集团和Charterhouse Kazakhstan创始人。企业家、投资者、经济学博士。入选福布斯哈萨克斯坦50位最具影响力商人榜单。',
+careers_title:'招聘', careers_subtitle:'加入行业领导者的团队',
+filter_all_cities:'所有城市', city_karaganda:'卡拉干达', city_astana:'阿斯塔纳', city_ust:'厄斯特-卡缅诺戈尔斯克', city_kostanay:'科斯塔奈',
+filter_all_depts:'所有部门', dept_production:'生产', dept_engineering:'工程', dept_finance:'财务', dept_hr:'人力资源',
+job1_title:'采矿工程师', job1_city:'📍 卡拉干达', job1_dept:'🏭 生产', job1_type:'📄 全职',
+job2_title:'冶金工程师', job2_city:'📍 厄斯特-卡缅诺戈尔斯克', job2_dept:'🔧 工程', job2_type:'📄 全职',
+job3_title:'财务分析师', job3_city:'📍 阿斯塔纳', job3_dept:'💼 财务', job3_type:'📄 全职',
+job4_title:'勘探地质学家', job4_city:'📍 卡拉干达', job4_dept:'🔧 工程', job4_type:'📄 全职',
+job5_title:'选矿厂操作员', job5_city:'📍 科斯塔奈', job5_dept:'🏭 生产', job5_type:'📄 轮班制',
+job6_title:'人力资源经理', job6_city:'📍 阿斯塔纳', job6_dept:'👥 人力资源', job6_type:'📄 全职',
+btn_apply:'申请', btn_apply2:'申请', btn_apply3:'申请', btn_apply4:'申请', btn_apply5:'申请', btn_apply6:'申请',
+modal_apply_title:'职位申请',
+form_name:'姓名', form_name_ph:'您的全名', form_email:'电子邮件', form_phone:'电话', form_message:'求职信', form_message_ph:'请介绍您自己和您的经验...',
+btn_send:'提交', form_success:'您的申请已成功提交！我们将尽快与您联系。',
+contacts_title:'联系我们', contacts_subtitle:'如需更多信息，请与我们联系',
+contact_address_label:'地址', contact_address:'010000, 哈萨克斯坦, 阿斯塔纳,<br>曼格利克大道 55/20, 阿勒腾奥尔达商务中心, 12层',
+contact_phone_label:'电话', contact_hours_label:'工作时间', contact_hours:'周一至周五: 9:00 – 18:00',
+placeholder_map:'[ 地图 ]',
+form_name2:'姓名', form_email2:'电子邮件', form_subject:'主题', form_subject_ph:'咨询主题', form_msg:'消息', form_msg_ph:'您的消息...',
+btn_send2:'提交', contact_success:'消息已发送！我们将在24小时内回复。',
+footer_desc:'哈萨克斯坦领先的矿业和冶金公司。可靠的合作伙伴和负责任的雇主。',
+footer_nav:'导航', nav_about2:'关于我们', nav_deposits2:'矿藏', nav_finances2:'财务', nav_leadership2:'管理层',
+footer_info:'信息', footer_privacy:'隐私政策', footer_terms:'使用条款', footer_compliance:'合规', footer_esg:'ESG报告',
+footer_contacts:'联系方式', footer_press:'新闻办公室',
+footer_rights:'版权所有。', footer_legal:'KazMetal集团有限责任合伙企业 | BIN 980740001234'
+}
+};
+
+let currentLang = localStorage.getItem('lang') || 'ru';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key]) el.innerHTML = T[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (T[lang] && T[lang][key]) el.placeholder = T[lang][key];
+  });
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  // Update select options
+  document.querySelectorAll('select option[data-i18n]').forEach(opt => {
+    const key = opt.getAttribute('data-i18n');
+    if (T[lang] && T[lang][key]) opt.textContent = T[lang][key];
+  });
+}
+
+// Language switch buttons
+document.querySelectorAll('.lang-switch button').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+});
+
+// Init language
+setLang(currentLang);
+
+// ===== HEADER SCROLL =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== BURGER MENU =====
+const burger = document.getElementById('burger');
+const navMenu = document.getElementById('navMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  navMenu.classList.toggle('open');
+});
+navMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    navMenu.classList.remove('open');
+  });
+});
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== COUNTER ANIMATION =====
+let counted = false;
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !counted) {
+      counted = true;
+      document.querySelectorAll('.hero-stat .number').forEach(el => {
+        const target = parseInt(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.floor(current).toLocaleString() + suffix;
+        }, 16);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+heroObserver.observe(document.getElementById('hero'));
+
+// ===== CAREER FILTERS =====
+const filterCity = document.getElementById('filterCity');
+const filterDept = document.getElementById('filterDept');
+function filterJobs() {
+  const city = filterCity.value;
+  const dept = filterDept.value;
+  document.querySelectorAll('.job-card').forEach(card => {
+    const matchCity = !city || card.dataset.city === city;
+    const matchDept = !dept || card.dataset.dept === dept;
+    card.style.display = matchCity && matchDept ? '' : 'none';
+  });
+}
+filterCity.addEventListener('change', filterJobs);
+filterDept.addEventListener('change', filterJobs);
+
+// ===== APPLY MODAL =====
+const applyModal = document.getElementById('applyModal');
+const closeApply = document.getElementById('closeApply');
+const applyForm = document.getElementById('applyForm');
+const applySuccess = document.getElementById('applySuccess');
+
+document.querySelectorAll('.apply-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyModal.classList.add('open');
+    applyForm.style.display = '';
+    applySuccess.classList.remove('show');
+  });
+});
+closeApply.addEventListener('click', () => applyModal.classList.remove('open'));
+applyModal.addEventListener('click', e => { if (e.target === applyModal) applyModal.classList.remove('open'); });
+
+applyForm.addEventListener('submit', e => {
+  e.preventDefault();
+  applyForm.style.display = 'none';
+  applySuccess.classList.add('show');
+});
+
+// ===== CONTACT FORM =====
+const contactForm = document.getElementById('contactForm');
+const contactSuccess = document.getElementById('contactSuccess');
+contactForm.addEventListener('submit', e => {
+  e.preventDefault();
+  contactForm.style.display = 'none';
+  contactSuccess.classList.add('show');
+});
+
+// ===== ACTIVE NAV LINK =====
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
